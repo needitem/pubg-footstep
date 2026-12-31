@@ -1,0 +1,36 @@
+PUBG 발소리 필터 (PUBG_Footstep)
+Copyright (c) 2026-2027 needitem. All rights reserved. 모든 권리 보유.
+
+1. 이 저장소의 소스 코드, 모델, 문서와 배포된 실행 파일(이하 "소프트웨어")에 대한
+   모든 권리는 저작권자에게 있다. 이 저장소가 공개되어 있다는 사실은 어떤 사용
+   권한도 부여하지 않는다.
+
+2. 저작권자의 사전 서면 허락과 별도의 유료 계약 없이는 다음을 할 수 없다.
+   가. 소프트웨어의 사용, 실행, 복제
+   나. 수정, 번역, 2차적 저작물 작성
+   다. 배포, 재배포, 판매, 대여, 재허락
+   라. 상업적 이용, 다른 제품이나 서비스에 포함
+   마. 인공지능 모델의 학습에 이용
+
+3. 법률이 허용하는 이용과, GitHub 이용약관에 따라 GitHub 안에서 보거나 포크하는
+   것은 제한하지 않는다.
+
+4. 다른 사람에게 권리가 있는 구성요소(THIRD-PARTY-NOTICES.md에 적은 라이브러리,
+   학습 자료, 게임 소리 등)에는 이 문서가 아니라 각자의 조건이 적용된다.
+   저작권자는 이에 대한 권리를 주장하거나 허락하지 않는다.
+
+5. 소프트웨어는 "있는 그대로" 제공되며 어떤 보증도 하지 않는다. 법률이 허용하는
+   범위에서 저작권자는 소프트웨어의 사용으로 생긴 손해에 책임지지 않는다.
+
+사용 허락과 유료 계약 문의: https://github.com/needitem/pubg-footstep/issues
+
+--------------------------------------------------------------------------------
+English summary (the Korean text above prevails)
+
+All rights reserved. Public availability of this repository grants no license.
+You may not use, run, copy, modify, distribute, sell, sublicense, or use this
+software commercially or for training machine-learning models without prior
+written permission and a separate paid agreement with the copyright holder.
+Uses permitted by law, and viewing or forking within GitHub under GitHub's
+Terms of Service, are not restricted. Third-party components remain under their
+own terms. The software is provided "as is", without warranty of any kind.

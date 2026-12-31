@@ -143,3 +143,9 @@ PUBG_Footstep.exe --selftest out.png                 # 윈도우에서: 화면 �
 - 총소리나 내 발소리와 겹친 상대 발소리는 잘 살리지 못한다. 가까운 적의 발소리는 대부분 이렇게 겹친다.
 - 발소리가 아닌 중음 잡음도 함께 커질 때가 있다.
 - VB-CABLE 없이 쓰는 방법(윈도우의 프로세스 루프백)은 시험하지 않았다. 원래 소리가 함께 들리는 문제와 PUBG에서 써도 되는지를 먼저 확인해야 한다.
+
+## 라이선스
+
+**모든 권리 보유 (All rights reserved).** 소스가 공개되어 있지만 오픈소스가 아니다. 사용·수정·배포·상업 이용에는 사전 서면 허락과 별도의 유료 계약이 필요하다. 문의는 [이슈](https://github.com/needitem/pubg-footstep/issues)로 한다.
+
+자세한 조건은 [LICENSE](LICENSE), 함께 쓴 라이브러리와 학습 자료의 조건은 [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES.md)에 있다.
