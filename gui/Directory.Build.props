@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- 실행 파일에 빌드한 PC의 폴더 경로를 남기지 않는다 -->
+    <PathMap>$(MSBuildThisFileDirectory)=/src/</PathMap>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+</Project>
