@@ -30,27 +30,37 @@ public sealed class GameRouter(Func<int[]> find, Func<int, string?> get, Action<
             if (cable == null) return;
             bool Same(string? id) => string.Equals(id, cable, StringComparison.OrdinalIgnoreCase);
             bool released = false;
+            var refused = new List<Exception>();
+            int reached = 0, atCable = 0;
             foreach (int id in games)
             {
-                if (!done.Contains(id) && (on || Routed))
+                // PUBG는 같은 이름으로 두 개가 뜨고, 소리를 내지 않는 쪽은 윈도우가 거절한다. 하나가 거절돼도 나머지는 계속한다
+                try
                 {
-                    var now = get(id);
-                    if (on)
+                    if (!done.Contains(id) && (on || Routed))
                     {
-                        if (!Routed) Previous = Same(now) ? null : now;
-                        if (!Same(now)) set(id, cable);
-                        Routed = true;
+                        var now = get(id);
+                        if (on)
+                        {
+                            if (!Routed) Previous = Same(now) ? null : now;
+                            if (!Same(now)) set(id, cable);
+                            Routed = true;
+                        }
+                        else
+                        {
+                            if (Same(now)) set(id, Previous ?? fallback);   // 사용자가 그사이 직접 바꿨으면 그대로 둔다
+                            released = true;
+                        }
+                        done.Add(id);   // 켜져 있는 동안 사용자가 믹서에서 바꾸면 다시 빼앗지 않는다
                     }
-                    else
-                    {
-                        if (Same(now)) set(id, Previous ?? fallback);   // 사용자가 그사이 직접 바꿨으면 그대로 둔다
-                        released = true;
-                    }
-                    done.Add(id);   // 켜져 있는 동안 사용자가 믹서에서 바꾸면 다시 빼앗지 않는다
+                    if (Same(get(id))) atCable++;
+                    reached++;
                 }
+                catch (Exception e) { refused.Add(e); }
             }
             if (released) { Routed = false; Previous = null; }
-            AtCable = Running && games.All(id => Same(get(id)));
+            AtCable = reached > 0 && atCable == reached;
+            if (reached == 0 && refused.Count > 0) Error = refused[0].Message;   // 모두 거절됐을 때만 실패다
         }
         catch (Exception e) { Error = e.Message; }   // 다음 확인 때 다시 해 본다
     }

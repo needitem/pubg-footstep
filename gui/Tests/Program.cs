@@ -90,6 +90,15 @@ foreach (var folder in args)
     Check("출력: 직접 지정한 케이블은 눌렀을 때만 되돌림", left && at["pubg"] == null && !next.Routed);
     refuse = true; next.Update(true, "cable", null); bool told = next.Error != null && !next.Routed; refuse = false; next.Update(true, "cable", null);
     Check("출력: 실패하면 알리고 다시 시도", told && next is { Error: null, AtCable: true });
+    foreach (int[] order in new int[][] { [1, 2], [2, 1] })   // 1은 소리를 내지 않아 윈도우가 거절하는 껍데기 프로세스
+    {
+        string? body = "speaker"; int[] seen = [1];
+        var two = new GameRouter(() => seen, id => id == 1 ? throw new ArgumentException("거절") : body, (id, d) => { if (id == 1) throw new ArgumentException("거절"); body = d; });
+        two.Update(true, "cable", null); bool alone = two.Error != null && !two.Routed && !two.AtCable;
+        seen = order; two.Update(true, "cable", null); bool sent = body == "cable" && two is { Error: null, AtCable: true, Routed: true, Previous: "speaker" };
+        two.Update(false, "cable", null);
+        Check("출력: 프로세스 하나가 거절돼도 본체는 바꾸고 되돌림", alone && sent && body == "speaker" && two is { Error: null, AtCable: false, Routed: false });
+    }
 }
 Console.WriteLine(failed == 0 ? "모두 통과" : $"{failed}개 실패");
 return failed;
